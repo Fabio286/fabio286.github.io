@@ -12,6 +12,21 @@ export default defineNuxtConfig({
     head: {
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+      ],
+      script: [
+        {
+          // The site is static (GitHub Pages), so @nuxtjs/i18n can only detect the browser
+          // language after hydration, showing the English root page first. Redirect before paint.
+          // Must stay in sync with i18n.detectBrowserLanguage (cookie key, redirectOn: 'root').
+          key: 'i18n-early-redirect',
+          tagPosition: 'head',
+          innerHTML: `(function(){try{
+if(location.pathname!=='/')return;
+var m=document.cookie.match(/(?:^|;\\s*)i18n_redirected=([^;]+)/);
+var l=m?decodeURIComponent(m[1]):((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();
+if(l==='it'){document.documentElement.style.visibility='hidden';location.replace('/it/'+location.search+location.hash);}
+}catch(e){}})()`
+        }
       ]
     }
   },
