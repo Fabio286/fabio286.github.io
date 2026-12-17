@@ -509,7 +509,7 @@ const lit = ref(false)
 
 // On every page load the light switches itself on once, while the visitor is reading the bio.
 // Once the visitor uses the switch, the automatic switch-on is cancelled for good (until reload).
-const AUTO_LIGHT_DELAY = 7000
+const AUTO_LIGHT_DELAY = 4000
 let autoLightTimer: ReturnType<typeof setTimeout> | undefined
 
 const autoLightOn = () => {
